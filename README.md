@@ -54,16 +54,11 @@ Google reviews. So:
 
 https://kauanvilela2011-svg.github.io/pinkpalacevintage/
 
-Published straight from the `main` branch — no build step, so Pages needs only a
-source, not a workflow:
+GitHub Pages serves this site from the `gh-pages` branch, and
+`.github/workflows/publish.yml` keeps that branch in step: on every push to
+`main` it screenshots `og.html` and `icon.html` into `assets/og-image.png` and
+`assets/apple-touch-icon.png`, commits them back to `main` if they changed, and
+mirrors `main` onto `gh-pages`. Nothing else is generated, and there is no build
+step — the HTML, CSS, JS and fonts are served exactly as they are in the repo.
 
-1. Repository **Settings → Pages**
-2. **Build and deployment → Source: Deploy from a branch**
-3. **Branch: `main` / `/ (root)`**, then **Save**
-
-The site is live about a minute later.
-
-`.github/workflows/og-image.yml` screenshots `og.html` and `icon.html` and
-commits `assets/og-image.png` and `assets/apple-touch-icon.png` whenever the
-page changes, so the social card stays in step with the design. Those are the
-only files the workflow writes; nothing else is generated.
+Work on `main`. `gh-pages` is a mirror and should never be edited by hand.

@@ -1,9 +1,9 @@
-name: Render social card and touch icon
+name: Publish
 
-# The OG image and the iOS touch icon are screenshots of real pages in the
-# repo, so they use the site's own fonts and artwork. They are committed back
-# here rather than generated at deploy time, so the site can be published
-# straight from the branch with no build step.
+# GitHub Pages serves this site from the `gh-pages` branch, so every push to
+# main is mirrored there. The social card and the iOS touch icon are
+# screenshots of real pages in the repo, rendered here with the site's own
+# fonts and artwork, then committed back so the branch is always complete.
 
 on:
   push:
@@ -11,17 +11,23 @@ on:
     paths-ignore:
       - assets/og-image.png
       - assets/apple-touch-icon.png
-      - .github/workflows/og-image.yml
+      - .github/workflows/publish.yml
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
 jobs:
-  render:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Screenshot og.html at 1200x630 and icon.html at 180x180
         run: |
@@ -38,7 +44,7 @@ jobs:
 
           ls -l assets/og-image.png assets/apple-touch-icon.png
 
-      - name: Commit if changed
+      - name: Commit the rendered images to main if they changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,5 +53,8 @@ jobs:
             echo "Images unchanged"
           else
             git commit -m "chore: render social card and touch icon [skip ci]"
-            git push
+            git push origin HEAD:main
           fi
+
+      - name: Mirror main to gh-pages
+        run: git push origin HEAD:gh-pages --force
