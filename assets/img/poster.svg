@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dark boutique room at dusk: one warm arched window, garments hanging on a rail, dust in the light">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#170A14"/>
+      <stop offset=".42" stop-color="#22101D"/>
+      <stop offset=".72" stop-color="#2C1322"/>
+      <stop offset="1" stop-color="#180A13"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="152" x2="0" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF5DE"/>
+      <stop offset=".45" stop-color="#FFD8AE"/>
+      <stop offset=".82" stop-color="#F09E92"/>
+      <stop offset="1" stop-color="#CE6874"/>
+    </linearGradient>
+    <radialGradient id="bloom" cx="1240" cy="440" r="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFDEBA" stop-opacity=".46"/>
+      <stop offset=".3" stop-color="#E99E92" stop-opacity=".16"/>
+      <stop offset=".62" stop-color="#963C56" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#3C1428" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="1240" y1="590" x2="90" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD4B0" stop-opacity=".2"/>
+      <stop offset=".45" stop-color="#FFC4AC" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#FFC4AC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="floorpool" cx="1105" cy="837" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC6A4" stop-opacity=".3"/>
+      <stop offset=".45" stop-color="#E2848C" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#C86478" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimA" x1="176" y1="0" x2="416" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE2C4" stop-opacity=".05"/>
+      <stop offset=".55" stop-color="#FFD8B4" stop-opacity=".14"/>
+      <stop offset=".84" stop-color="#FFDEBE" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#FFF0D6" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="rimB" x1="416" y1="0" x2="656" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE2C4" stop-opacity=".05"/>
+      <stop offset=".55" stop-color="#FFD8B4" stop-opacity=".14"/>
+      <stop offset=".84" stop-color="#FFDEBE" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#FFF0D6" stop-opacity=".78"/>
+    </linearGradient>
+    <linearGradient id="rimC" x1="624" y1="0" x2="864" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE2C4" stop-opacity=".05"/>
+      <stop offset=".55" stop-color="#FFD8B4" stop-opacity=".14"/>
+      <stop offset=".84" stop-color="#FFDEBE" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#FFF0D6" stop-opacity=".78"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="960" cy="378" r="1180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A040A" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#0A040A" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#080309" stop-opacity=".86"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#room)"/>
+
+  <!-- string lights -->
+  <g filter="url(#soft)" fill="#FFD8B0" opacity=".62">
+    <circle cx="96" cy="50" r="8"/>
+    <circle cx="297" cy="68" r="7"/>
+    <circle cx="497" cy="77" r="7.5"/>
+    <circle cx="698" cy="73" r="7.5"/>
+    <circle cx="899" cy="60" r="8"/>
+    <circle cx="1099" cy="64" r="7"/>
+    <circle cx="1300" cy="73" r="8"/>
+    <circle cx="1504" cy="50" r="7"/>
+  </g>
+
+  <!-- window bloom and shaft -->
+  <rect width="1600" height="900" fill="url(#bloom)"/>
+  <path d="M997 441 L1504 470 L1510 900 L610 900 Z" fill="url(#beam)"/>
+  <rect x="0" y="612" width="1600" height="288" fill="url(#floorpool)"/>
+
+  <!-- the arched window -->
+  <path d="M970 590 L970 422 A270 270 0 0 1 1510 422 L1510 590 Z" fill="url(#glass)"/>
+  <g stroke="#200C18" stroke-linecap="butt">
+    <path d="M1240 152 L1240 590" stroke-width="3.4" stroke-opacity=".5"/>
+    <path d="M970 503 L1510 503" stroke-width="3.4" stroke-opacity=".5"/>
+    <path d="M970 320 L1510 320" stroke-width="2" stroke-opacity=".34"/>
+  </g>
+  <rect x="960" y="590" width="560" height="10" fill="#12060E" opacity=".55"/>
+  <rect x="960" y="590" width="560" height="1.4" fill="#FFD6B2" opacity=".18"/>
+
+  <!-- floor -->
+  <path d="M0 733 H1600" stroke="#C6A06A" stroke-opacity=".14" stroke-width="1.5"/>
+
+  <!-- rail -->
+  <path d="M-32 229.5 H960" stroke="#1C0A14" stroke-opacity=".9" stroke-width="3"/>
+  <path d="M-32 229.5 H960" stroke="#FFDEBC" stroke-opacity=".22" stroke-width="1"/>
+
+  <!-- dress -->
+  <g transform="translate(296 235.5) scale(2.01)">
+    <path d="M38 20 C40 13 46 10 50 10 C54 10 60 13 62 20 L64 24 C65 38 62 50 61 60 L64 62 C74 94 80 134 82 168 C66 175 34 175 18 168 C20 134 26 94 36 62 L39 60 C38 50 35 38 36 24 Z" fill="#0E060D" fill-opacity=".94" stroke="url(#rimA)" stroke-width="1.1"/>
+    <path d="M50 4 V12" stroke="#E2BE96" stroke-opacity=".35" stroke-width=".9"/>
+  </g>
+
+  <!-- coat -->
+  <g transform="translate(536 235.5) scale(2.39)">
+    <path d="M34 22 L41 15 L50 12 L59 15 L66 22 L68 46 L71 74 L73 104 L70 152 L30 152 L27 104 L29 74 L32 46 Z" fill="#0E060D" fill-opacity=".94" stroke="url(#rimB)" stroke-width="1"/>
+    <path d="M50 4 V14" stroke="#E2BE96" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+
+  <!-- wide-brimmed hat -->
+  <g transform="translate(744 235.5) scale(1.68)">
+    <path d="M50 20 C40 20 33 30 33 46 L16 50 C16 57 30 61 50 61 C70 61 84 57 84 50 L67 46 C67 30 60 20 50 20 Z" fill="#0E060D" fill-opacity=".94" stroke="url(#rimC)" stroke-width="1.3"/>
+    <path d="M50 4 V20" stroke="#E2BE96" stroke-opacity=".35" stroke-width="1"/>
+  </g>
+
+  <!-- dust -->
+  <g fill="#FFECD0">
+    <circle cx="1084" cy="352" r="1.6" opacity=".5"/>
+    <circle cx="1152" cy="418" r="1.1" opacity=".38"/>
+    <circle cx="1006" cy="470" r="1.9" opacity=".46"/>
+    <circle cx="1219" cy="536" r="1.3" opacity=".34"/>
+    <circle cx="928" cy="612" r="1.7" opacity=".4"/>
+    <circle cx="1108" cy="664" r="1.2" opacity=".3"/>
+    <circle cx="806" cy="700" r="1.5" opacity=".26"/>
+    <circle cx="1338" cy="470" r="1.4" opacity=".42"/>
+    <circle cx="712" cy="330" r="1.1" opacity=".22"/>
+    <circle cx="880" cy="286" r="1.4" opacity=".24"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#vig)"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".07" style="mix-blend-mode:overlay"/>
+</svg>

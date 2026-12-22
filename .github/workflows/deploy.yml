@@ -1,0 +1,55 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The social card and the iOS touch icon are screenshots of real pages,
+      # so the fonts and the artwork are the ones the site itself uses.
+      - name: Render og-image.png and apple-touch-icon.png
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --force-device-scale-factor=1 --window-size=1200,630 \
+            --virtual-time-budget=5000 \
+            --screenshot="$PWD/assets/og-image.png" "file://$PWD/og.html"
+
+          google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --force-device-scale-factor=1 --window-size=180,180 \
+            --virtual-time-budget=5000 \
+            --screenshot="$PWD/assets/apple-touch-icon.png" "file://$PWD/icon.html"
+
+          ls -l assets/og-image.png assets/apple-touch-icon.png
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

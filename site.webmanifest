@@ -1,0 +1,18 @@
+{
+  "name": "Pink Palace Vintage Boutique",
+  "short_name": "Pink Palace",
+  "description": "Vintage clothing, jewelry, handbags, dolls and home décor inside Fleamasters Flea Market, Fort Myers, FL.",
+  "start_url": "/pinkpalacevintage/",
+  "scope": "/pinkpalacevintage/",
+  "display": "browser",
+  "background_color": "#FBF4EB",
+  "theme_color": "#160A11",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
