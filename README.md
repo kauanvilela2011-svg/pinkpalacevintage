@@ -52,11 +52,18 @@ Google reviews. So:
 
 ## Live
 
-Deployed by GitHub Actions (`.github/workflows/deploy.yml`) on every push to
-`main`, to:
-
 https://kauanvilela2011-svg.github.io/pinkpalacevintage/
 
-Pages source must be set to **GitHub Actions** (Settings → Pages). The workflow
-asks for it automatically; if that call is refused, set it once by hand and
-re-run the job.
+Published straight from the `main` branch — no build step, so Pages needs only a
+source, not a workflow:
+
+1. Repository **Settings → Pages**
+2. **Build and deployment → Source: Deploy from a branch**
+3. **Branch: `main` / `/ (root)`**, then **Save**
+
+The site is live about a minute later.
+
+`.github/workflows/og-image.yml` screenshots `og.html` and `icon.html` and
+commits `assets/og-image.png` and `assets/apple-touch-icon.png` whenever the
+page changes, so the social card stays in step with the design. Those are the
+only files the workflow writes; nothing else is generated.
