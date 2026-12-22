@@ -53,6 +53,7 @@ jobs:
             echo "Images unchanged"
           else
             git commit -m "chore: render social card and touch icon [skip ci]"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 

@@ -1238,7 +1238,8 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 760px) {
   .dock { display: flex; }
   body { padding-bottom: 0; }
-  .footer { padding-bottom: calc(clamp(26px, 4vw, 38px) + 70px); }
+  /* leave room for the dock, including the home indicator it sits on */
+  .footer { padding-bottom: calc(clamp(26px, 4vw, 38px) + 70px + env(safe-area-inset-bottom)); }
   .scroll-cue { display: none; }
   .hero { padding-top: 112px; }
   .record__score { order: -1; }
